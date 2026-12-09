@@ -6,7 +6,8 @@ search, filter, sort, edit the topic and add notes.
 
 ## Requirements
 
-- Node.js 20 or later. No dependencies to install.
+- Node.js 20 or later. No runtime dependencies: `npm start` works without
+  `npm install`, which is only needed for the formatter.
 - The [GitHub CLI](https://cli.github.com/), logged in (`gh auth login`). Its token is
   used to call the GitHub API; set `GITHUB_TOKEN` to use another token instead.
 
@@ -53,6 +54,8 @@ and description (rules in [`src/rows.js`](src/rows.js)). Anything unmatched is
 
 ```sh
 npm test
+npm run format        # format files in place with Oxfmt
+npm run format:check  # check formatting without writing
 ```
 
 | File                | Role                                                       |
