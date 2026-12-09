@@ -52,7 +52,11 @@ and description (rules in [`src/rows.js`](src/rows.js)). Anything unmatched is
 
 ## Development
 
+The formatter, Oxfmt, is the only devDependency. It needs Node 20.19+ or 22.12+,
+which is stricter than the app's own Node 20+ requirement.
+
 ```sh
+npm ci                # install the formatter
 npm test
 npm run format        # format files in place with Oxfmt
 npm run format:check  # check formatting without writing
