@@ -7,7 +7,7 @@ search, filter, sort, edit the topic and add notes.
 ## Requirements
 
 - Node.js 20 or later. No runtime dependencies: `npm start` works without
-  `npm install`, which is only needed for the formatter.
+  `npm install`, which is only needed for development tools.
 - The [GitHub CLI](https://cli.github.com/), logged in (`gh auth login`). Its token is
   used to call the GitHub API; set `GITHUB_TOKEN` to use another token instead.
 
@@ -52,12 +52,14 @@ and description (rules in [`src/rows.js`](src/rows.js)). Anything unmatched is
 
 ## Development
 
-The formatter, Oxfmt, is the only devDependency. It needs Node 20.19+ or 22.12+,
-which is stricter than the app's own Node 20+ requirement.
+Oxlint and Oxfmt need Node 20.19+ on the Node 20 line, or Node 22.12+.
+Oxlint checks the JavaScript files in `src/` and `test/`. The page's inline
+script in `public/index.html` is outside Oxlint's file support.
 
 ```sh
-npm ci                # install the formatter
+npm ci                # install the development tools
 npm test
+npm run lint          # check JavaScript with Oxlint
 npm run format        # format files in place with Oxfmt
 npm run format:check  # check formatting without writing
 ```
