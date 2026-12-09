@@ -11,6 +11,7 @@
     "start": "node src/server.js",
     "refresh": "node src/server.js --refresh",
     "test": "node --test",
+    "lint": "oxlint --deny-warnings",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
   },
@@ -19,6 +20,7 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "oxfmt": "0.79.0"
+    "oxfmt": "0.79.0",
+    "oxlint": "1.94.0"
   }
 }
