@@ -16,6 +16,9 @@ const PORT = Number(process.env.PORT) || 7178;
 const MAX_AGE_MS = 24 * 3600e3; // star counts and commit dates drift; refetch everything once a day
 const PAGE = fileURLToPath(new URL('../public/index.html', import.meta.url));
 const ORIGINS = new Set([`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`]);
+const serveOrigin = process.env.GITHUB_STARS_SERVE_ORIGIN;
+const serveLogin = process.env.GITHUB_STARS_SERVE_LOGIN;
+const serveHost = serveOrigin && serveLogin ? new URL(serveOrigin).host : null;
 
 let progress = { running: false, done: 0, total: 0, error: null };
 let job = null;
@@ -95,13 +98,16 @@ const routes = {
 };
 
 const server = createServer(async (req, res) => {
-  // Only answer this machine's browser: reject other Host names (DNS rebinding) and
-  // writes from other sites (they can't send application/json without a preflight we never allow).
-  const host = `http://${req.headers.host}`;
+  // Serve connects over loopback and supplies the authenticated tailnet login.
+  const viaServe = req.headers.host === serveHost;
+  const host = viaServe ? serveOrigin : `http://${req.headers.host}`;
   const write = req.method !== 'GET';
+  const logins = req.headersDistinct['tailscale-user-login'];
   if (
-    !ORIGINS.has(host) ||
-    (write && req.headers.origin && !ORIGINS.has(req.headers.origin)) ||
+    (viaServe ? logins?.length !== 1 || logins[0] !== serveLogin : !ORIGINS.has(host)) ||
+    (write &&
+      req.headers.origin &&
+      (viaServe ? req.headers.origin !== serveOrigin : !ORIGINS.has(req.headers.origin))) ||
     (write && !req.headers['content-type']?.startsWith('application/json'))
   ) {
     return json(res, 403, { error: 'Forbidden' });
